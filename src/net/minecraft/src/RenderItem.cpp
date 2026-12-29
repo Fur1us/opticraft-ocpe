@@ -382,23 +382,38 @@ void RenderItem::renderItemIntoGUI(FontRenderer* fontrenderer, RenderEngine* ren
     // Enchantment glint: the DstColor/SrcColor+One blend passes do not map to
     // the GS blend equation and render as garbage on PS2.
     if (itemstack->hasEffect()) {
+#if PLATFORM_PSP
+        renderDepthFunc(RenderCompare::Equal);
+#else
         renderDepthFunc(RenderCompare::Greater);
+#endif
         renderDisable(RenderCapability::Lighting);
         renderDepthMask(false);
         renderengine->bindTexture(renderengine->getTexture("%blur%/misc/glint.png"));
+#if !PLATFORM_PSP
         zLevel -= 50.0f;
+#endif
         renderEnable(RenderCapability::Blend);
 #if PLATFORM_PSP
-        renderBlendFunc(RenderBlendFactor::SrcAlpha, RenderBlendFactor::One);
-        renderColor4f(0.55f, 0.25f, 0.85f, 0.5f);
+        renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
+        renderColor4f(0.5f, 0.25f, 0.8f, 1.0f);
 #else
         renderBlendFunc(RenderBlendFactor::DstColor, RenderBlendFactor::DstColor);
         renderColor4f(0.5f, 0.25f, 0.8f, 1.0f);
 #endif
+#if PLATFORM_PSP
+        renderGuiItemGlint(i * 431278612 + j * 32178161, i, j, 16, 16);
+#else
         renderGuiItemGlint(i * 431278612 + j * 32178161, i - 2, j - 2, 20, 20);
+#endif
         renderDisable(RenderCapability::Blend);
+#if PLATFORM_PSP
+        renderColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+#endif
         renderDepthMask(true);
+#if !PLATFORM_PSP
         zLevel += 50.0f;
+#endif
         renderEnable(RenderCapability::Lighting);
         renderDepthFunc(RenderCompare::LessEqual);
     }
@@ -410,8 +425,8 @@ void RenderItem::renderGuiItemGlint(int seed, int x, int y, int width, int heigh
     Tessellator* tessellator = &Tessellator::instance;
     for (int pass = 0; pass < 2; ++pass) {
 #if PLATFORM_PSP
-        renderBlendFunc(RenderBlendFactor::SrcAlpha, RenderBlendFactor::One);
-        renderColor4f(0.55f, 0.25f, 0.85f, 0.5f);
+        renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
+        renderColor4f(0.5f, 0.25f, 0.8f, 1.0f);
 #else
         renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
 #endif

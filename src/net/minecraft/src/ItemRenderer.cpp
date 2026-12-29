@@ -154,8 +154,11 @@ void ItemRenderer::renderItem(EntityLiving* entityliving, ItemStack* itemstack, 
             renderItemIn2D(tessellator, 0.0f, 0.0f, 1.0f, 1.0f);
             renderPopMatrix();
 
+            renderMatrixMode(RenderMatrixMode::Texture);
+            renderLoadIdentity();
             renderMatrixMode(RenderMatrixMode::ModelView);
             renderDisable(RenderCapability::Blend);
+            renderColor4f(1.0f, 1.0f, 1.0f, 1.0f);
             renderEnable(RenderCapability::Lighting);
             renderDepthFunc(RenderCompare::LessEqual);
         }
